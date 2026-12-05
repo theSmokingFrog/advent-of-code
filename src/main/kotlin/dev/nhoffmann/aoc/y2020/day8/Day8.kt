@@ -8,7 +8,7 @@ fun solveDay8PartOne(lines: List<String>): Long {
 
 fun solveDay8PartTwo(lines: List<String>): Long {
     val instructions = linesAsInstructions(lines)
-    for ((index, instruction) in instructions.withIndex()) {
+    for ([index, instruction] in instructions.withIndex()) {
         if (instruction.operation == Operation.JUMP || instruction.operation == Operation.NO_OP) {
 
             val copiedInstructions = ArrayList(instructions.map { it.copy() })

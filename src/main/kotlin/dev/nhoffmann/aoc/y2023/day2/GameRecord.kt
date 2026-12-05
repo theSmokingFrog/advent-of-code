@@ -10,7 +10,7 @@ class GameRecord(data: String) {
 
     init {
         val basicResult = basicGame.find(data) ?: throw RuntimeException("Could not match GameRecord")
-        basicResult.destructured.let { (id: String, records: String) ->
+        basicResult.destructured.let { [id: String, records: String] ->
             this.id = id.toInt()
             pulls = records.split(";").map { it.trim() }
         }
@@ -18,8 +18,7 @@ class GameRecord(data: String) {
 
     private fun groupPulls(): Map<String, List<String>> {
         return pulls
-            .map { pull -> pull.split(",").map { it.trim() } }
-            .flatten()
+            .flatMap { pull -> pull.split(",").map { it.trim() } }
             .map { it.split(" ") }
             .groupBy({ it[1] }, { it[0] })
     }

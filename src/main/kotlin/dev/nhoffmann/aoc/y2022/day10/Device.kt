@@ -8,9 +8,9 @@ class Device(program: List<Instruction>, private var cycles: Int = 0) {
     private val cycleChecks = mutableListOf<Int>()
 
     init {
-        for (instruction in program) {
-            when (instruction.representation) {
-                "addx" -> handleAddx(instruction.value!!)
+        for ((val representation, val value) in program) {
+            when (representation) {
+                "addx" -> handleAddx(value!!)
                 "noop" -> handleNoop()
             }
         }

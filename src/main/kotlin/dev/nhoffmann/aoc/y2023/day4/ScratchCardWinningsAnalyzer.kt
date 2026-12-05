@@ -8,7 +8,7 @@ class ScratchCardWinningsAnalyzer(private val cards: List<ScratchCard>) {
     }
 
     private fun analyzeCards(cards: List<ScratchCard>): Int {
-        val wonCards = cards.map {
+        val wonCards = cards.flatMap {
             val wins = it.countWins()
             if (wins > 0) {
                 val wonCardIds = it.id + 1..it.id + wins
@@ -16,7 +16,7 @@ class ScratchCardWinningsAnalyzer(private val cards: List<ScratchCard>) {
             } else {
                 emptyList()
             }
-        }.flatten()
+        }
 
         return if (wonCards.isNotEmpty()) {
             cards.size + analyzeCards(wonCards)

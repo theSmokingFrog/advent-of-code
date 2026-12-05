@@ -7,7 +7,7 @@ enum class PassportBlock(private val validator: Predicate<String>) {
     IYR(Predicate { Integer.parseInt(it) in 2010..2020 }),
     EYR(Predicate { Integer.parseInt(it) in 2020..2030 }),
     HGT(Predicate {
-        val (size, unit) = """^(\d{2,3})(cm|in)$""".toRegex().find(it)!!.destructured
+        val [size, unit] = """^(\d{2,3})(cm|in)$""".toRegex().find(it)!!.destructured
         when (unit) {
             "in" -> Integer.parseInt(size) in 59..76
             "cm" -> Integer.parseInt(size) in 150..193

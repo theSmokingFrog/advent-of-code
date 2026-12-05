@@ -5,7 +5,7 @@ data class Instruction(var operation: Operation, val argument: Short) {
         private val INSTRUCTION_LINE_REGEX = Regex("""^(\w{3}) ([+-]\d+)${'$'}""")
 
         fun of(instructionLine: String): Instruction {
-            val (operationIdentifier, argument) = INSTRUCTION_LINE_REGEX.find(instructionLine)!!.destructured
+            val [operationIdentifier, argument] = INSTRUCTION_LINE_REGEX.find(instructionLine)!!.destructured
             return Instruction(Operation.ofIdentifier(operationIdentifier), argument.toShort())
         }
     }

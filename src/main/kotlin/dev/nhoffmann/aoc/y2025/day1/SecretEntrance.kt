@@ -9,7 +9,7 @@ class SecretEntrance(var dialValue: Int = 50, val dialSize: Int = 100) {
 
     fun unlockStandard(rotations: List<String>) {
         rotations.forEach { rotation ->
-            val (direction, value) = ROTATION_REGEX.find(rotation)!!.destructured
+            val [direction, value] = ROTATION_REGEX.find(rotation)!!.destructured
             when (direction) {
                 "L" -> dial.toLeft(value.toInt())
                 "R" -> dial.toRight(value.toInt())
@@ -24,7 +24,7 @@ class SecretEntrance(var dialValue: Int = 50, val dialSize: Int = 100) {
 
     fun unlockWithCLICK(rotations: List<String>) {
         rotations.forEach { rotation ->
-            val (direction, value) = ROTATION_REGEX.find(rotation)!!.destructured
+            val [direction, value] = ROTATION_REGEX.find(rotation)!!.destructured
             when (direction) {
                 "L" -> dial.toLeft(value.toInt())
                 "R" -> dial.toRight(value.toInt())

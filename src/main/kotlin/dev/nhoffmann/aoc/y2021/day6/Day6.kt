@@ -2,7 +2,7 @@ package dev.nhoffmann.aoc.y2021.day6
 
 import dev.nhoffmann.aoc.load
 
-private fun List<String>.fishies() = map { it.split(',') }.flatten().map { Lanternfish(it.toInt()) }
+private fun List<String>.fishies() = flatMap { it.split(',') }.map { Lanternfish(it.toInt()) }
 
 private fun growFishiesForDaysInefficient(lanternFishData: List<String>, days: Int): Long {
     val fishies = lanternFishData.fishies().toMutableList()

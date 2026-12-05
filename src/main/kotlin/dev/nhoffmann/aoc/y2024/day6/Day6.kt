@@ -6,8 +6,8 @@ fun solveDay6PartOne(board: List<String>): Int {
     val obstacles = mutableSetOf<Obstacle>()
     var guard: Guard? = null
 
-    for ((rowIndex, row) in board.withIndex()) {
-        for ((colIndex, col) in row.withIndex()) {
+    for ([rowIndex, row] in board.withIndex()) {
+        for ([colIndex, col] in row.withIndex()) {
             when (col) {
                 '#' -> obstacles += Obstacle(Point(colIndex, rowIndex))
                 '^' -> guard = Guard(Point(colIndex, rowIndex), Point(board.lastIndex, row.lastIndex))

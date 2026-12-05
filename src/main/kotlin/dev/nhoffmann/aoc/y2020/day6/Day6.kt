@@ -5,20 +5,18 @@ import dev.nhoffmann.aoc.load
 fun solveDay6PartOne(lines: List<String>): Int {
     return lines.joinToString("\n")
         .splitToSequence("\n\n")
-        .map { group -> group.filter { Regex("\\w").matches(it.toString()) }.toCharArray().distinct().count() }
-        .sum()
+        .sumOf { group -> group.filter { Regex("\\w").matches(it.toString()) }.toCharArray().distinct().count() }
 }
 
 fun solveDay6PartTwo(lines: List<String>): Int {
     return lines.joinToString("\n")
         .splitToSequence("\n\n")
-        .map { group ->
+        .sumOf { group ->
             group.lines()
                 .map { it.toSet() }
                 .reduce { acc, c -> acc.intersect(c) }
                 .size
         }
-        .sum()
 }
 
 fun main() {

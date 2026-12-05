@@ -4,16 +4,16 @@ import dev.nhoffmann.aoc.load
 import kotlin.math.abs
 
 fun solveDay1PartOne(loadedData: List<String>): Int {
-    val (leftList, rightList) = createLeftAndRightList(loadedData)
+    val [leftList, rightList] = createLeftAndRightList(loadedData)
 
     return leftList.sorted()
         .zip(rightList.sorted())
-        .sumOf { (left, right) -> abs(left - right) }
+        .sumOf { [left, right] -> abs(left - right) }
 }
 
 
 fun solveDay1PartTwo(loadedData: List<String>): Int {
-    val (leftList, rightList) = createLeftAndRightList(loadedData)
+    val [leftList, rightList] = createLeftAndRightList(loadedData)
 
     return leftList.sumOf { rightList.count { entry -> entry == it } * it }
 }

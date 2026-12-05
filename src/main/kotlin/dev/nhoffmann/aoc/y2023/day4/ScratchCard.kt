@@ -15,7 +15,7 @@ class ScratchCard(data: String) {
         val result = cardStructure.find(data)
         if (result != null) {
             result.destructured
-                .let { (rawId, winningNumsRaw, actualNumsRaw) ->
+                .let { [rawId, winningNumsRaw, actualNumsRaw] ->
                     id = rawId.toInt()
                     winningNumbers = winningNumsRaw.toIntList()
                     scratchedNumbers = actualNumsRaw.toIntList()

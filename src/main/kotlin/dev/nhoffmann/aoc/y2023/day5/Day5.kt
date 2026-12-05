@@ -14,7 +14,7 @@ fun solveDay5PartTwo(rawAlmanac: String): Long {
 
     // This inadvertently dies with an OutOfMemoryError. And I have no idea on how to solve that.
     val seedIds = almanac.seedIds.chunked(2).map { it[0]..it[0] + it[1] }
-    val flat = seedIds.map { it.chunked(25000) }.flatten()
+    val flat = seedIds.flatMap { it.chunked(25000) }
     return flat.asSequence().map { it.map { n -> SeedData.create(n, almanac) } }.map { it.minOf { s -> s.location } }.toList().min()
 }
 

@@ -6,10 +6,10 @@ class CrateMover9001(override val crateStacks: CrateStacks, override val rearran
     private val pickedUpCrates = Stack<String>()
 
     override fun rearrangeCrates() {
-        rearrangementProcedure.forEach {
-            val source = crateStacks.get(it.sourceStack)
-            val target = crateStacks.get(it.targetStack)
-            val crateRange = it.crateAmount.downTo(1)
+        rearrangementProcedure.forEach { (val crateAmount, val sourceStack, val targetStack) ->
+            val source = crateStacks.get(sourceStack)
+            val target = crateStacks.get(targetStack)
+            val crateRange = crateAmount.downTo(1)
 
             crateRange.forEach { _ -> pickedUpCrates.push(source.pop()) }
             crateRange.forEach { _ -> target.push(pickedUpCrates.pop()) }

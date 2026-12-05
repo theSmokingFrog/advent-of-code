@@ -10,7 +10,7 @@ class Report(data: String) {
     }
 
     private fun areLevelsSafe(levels: List<Int>): Boolean {
-        val levelChanges = levels.windowed(2).map { (left, right) -> left - right }
+        val levelChanges = levels.windowed(2).map { [left, right] -> left - right }
 
         val allIncreasingOrDecreasing = levelChanges.all { it > 0 } || levelChanges.all { it < 0 }
         val levelsWithinBoundaries = levelChanges.all { abs(it) in 1..3 }

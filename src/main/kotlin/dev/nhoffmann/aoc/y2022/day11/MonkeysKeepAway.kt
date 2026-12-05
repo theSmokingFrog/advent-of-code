@@ -27,7 +27,7 @@ class MonkeysKeepAway(private val monkeys: List<Monkey>, private val rounds: Int
             .map { it.inspections }
             .sortedByDescending { it }
             .take(2)
-            .chunked(2) { (x, y) -> x * y }
+            .chunked(2) { [x, y] -> x * y }
             .first()
     }
 }

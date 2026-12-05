@@ -6,8 +6,7 @@ fun solvePartOne(numbers: List<Long>, preambleSize: Int): Long {
     return numbers.windowed(preambleSize + 1)
         .asSequence()
         .map { ExchangeMaskingAdditionSystem(it.last(), it.dropLast(1)) }
-        .filter { it.verify() }
-        .first()
+        .first { it.verify() }
         .numberToVerify
 }
 

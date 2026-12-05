@@ -6,7 +6,7 @@ class Box(rawDimensions: String) {
     private val height: Int
 
     init {
-        rawDimensions.split("x").also { (l, w, h) ->
+        rawDimensions.split("x").also { [l, w, h] ->
             length = l.toInt();
             width = w.toInt();
             height = h.toInt()

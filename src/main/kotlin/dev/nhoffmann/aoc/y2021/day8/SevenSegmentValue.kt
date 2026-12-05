@@ -15,7 +15,7 @@ enum class SevenSegmentValue(val defaultSignalPattern: String, val numericValue:
 
     companion object {
         fun findUniqueByActiveLines(configuration: String): SevenSegmentValue {
-            val filteredValues = values().filter { it.defaultSignalPattern.length == configuration.length }
+            val filteredValues = entries.filter { it.defaultSignalPattern.length == configuration.length }
             return when (filteredValues.size) {
                 1 -> filteredValues.first()
                 else -> UNKNOWN

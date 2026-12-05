@@ -5,7 +5,7 @@ class Bag(private val color: String, definition: String) {
         fun createFromSentences(lines: List<String>): Map<String, Bag> {
             val colorAndDefinitionGroups = """^(.+) bags contain(.+)$""".toRegex()
             return lines.associate {
-                val (color, definition) = colorAndDefinitionGroups.find(it)!!.destructured
+                val [color, definition] = colorAndDefinitionGroups.find(it)!!.destructured
                 color to Bag(color, definition)
             }
         }
@@ -19,7 +19,7 @@ class Bag(private val color: String, definition: String) {
             .split(",")
             .map { it.trim() }
             .associate {
-                val (count, color) = singleDefinition.find(it)!!.destructured
+                val [count, color] = singleDefinition.find(it)!!.destructured
                 color.trim() to Integer.parseInt(count)
             }
     }

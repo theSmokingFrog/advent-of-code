@@ -4,8 +4,7 @@ import dev.nhoffmann.aoc.load
 
 fun solveDay8PartOne(loadedData: List<String>): Int {
     return loadedData.asSequence()
-        .map { it.substringAfter('|').trim().split(' ') }
-        .flatten()
+        .flatMap { it.substringAfter('|').trim().split(' ') }
         .map { SevenSegmentDisplay.fromString(it) }
         .filter { it.config != SevenSegmentValue.UNKNOWN }
         .count { it.value() in listOf<Short>(1, 4, 7, 8) }

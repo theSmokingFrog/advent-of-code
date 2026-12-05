@@ -5,7 +5,7 @@ data class Line(val from: Point, val to: Point) {
         private val LINE_REGEX = Regex("""^(\d+),(\d+) -> (\d+),(\d+)$""")
 
         fun from(ventDataLine: String): Line {
-            val (x1, y1, x2, y2) = LINE_REGEX.find(ventDataLine)!!.destructured
+            val [x1, y1, x2, y2] = LINE_REGEX.find(ventDataLine)!!.destructured
             return Line(Point(x1.toInt(), y1.toInt()), Point(x2.toInt(), y2.toInt()))
         }
     }

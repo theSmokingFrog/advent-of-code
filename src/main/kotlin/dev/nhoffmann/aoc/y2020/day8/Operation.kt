@@ -7,7 +7,7 @@ enum class Operation(private val identifier: String) {
 
     companion object {
         fun ofIdentifier(identifier: String): Operation {
-            return values().first { it.identifier == identifier }
+            return entries.first { it.identifier == identifier }
         }
     }
 

@@ -14,7 +14,7 @@ fun solveDay1PartOne(loadedData: String): Long {
 
 fun solveDay1PartTwo(loadedData: String): Long {
     var result = 0L;
-    for ((index, char) in loadedData.withIndex()) {
+    for ([index, char] in loadedData.withIndex()) {
         when (char) {
             '(' -> result += 1L
             ')' -> result += -1L

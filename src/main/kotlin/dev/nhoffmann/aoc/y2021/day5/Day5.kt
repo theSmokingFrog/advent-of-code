@@ -6,7 +6,7 @@ private fun List<String>.toLines() = map { Line.from(it) }
 
 private fun List<Line>.noDiagonalLines() = filter { it.isHorizontal() || it.isVertical() }
 
-private fun List<Line>.toPoints() = map { it.toPoints() }.flatten()
+private fun List<Line>.toPoints() = flatMap { it.toPoints() }
 
 private fun List<Point>.countIntersections() = groupingBy { it.toString() }.eachCount().count { it.value >= 2 }
 

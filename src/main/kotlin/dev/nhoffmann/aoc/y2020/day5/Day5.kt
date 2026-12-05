@@ -3,9 +3,9 @@ package dev.nhoffmann.aoc.y2020.day5
 import dev.nhoffmann.aoc.load
 
 fun solveDay5PartOne(encodedSeatIds: List<String>): Int {
-    val highestSeatId = encodedSeatIds.map { SeatID(it) }
-        .map { it.asInt() }
-        .maxOrNull()
+    val highestSeatId = encodedSeatIds
+        .map { SeatID(it) }
+        .maxOfOrNull { it.asInt() }
 
     return highestSeatId ?: -1
 }

@@ -14,7 +14,7 @@ fun solveDay3PartTwo(loadedData: String): Int {
     val santa = Santa()
     val roboSanta = Santa()
 
-    loadedData.withIndex().forEach { (i, c) ->
+    loadedData.withIndex().forEach { [i, c] ->
         if (i % 2 == 0) {
             santa.move(c)
         } else {

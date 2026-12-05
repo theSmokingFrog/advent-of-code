@@ -14,7 +14,7 @@ fun readPassports(passportBatchLines: List<String>): List<Passport> {
 fun passportFromMatches(matches: Sequence<MatchResult>): Passport {
     val passportBuilder = Passport.Builder()
     matches.forEach {
-        val (block, value) = it.destructured
+        val [block, value] = it.destructured
         passportBuilder.add(enumValueOf(block.uppercase()), value)
     }
     return passportBuilder.build()

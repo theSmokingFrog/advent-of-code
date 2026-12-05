@@ -7,7 +7,7 @@ class Password(lowNumber: String, highNumber: String, policyCharacter: String, p
         fun of(rawPassword: String): Password {
             return passwordLineRegex.find(rawPassword)!!
                 .destructured
-                .let { (low, high, char, password) -> Password(low, high, char, password) }
+                .let { [low, high, char, password] -> Password(low, high, char, password) }
         }
     }
 

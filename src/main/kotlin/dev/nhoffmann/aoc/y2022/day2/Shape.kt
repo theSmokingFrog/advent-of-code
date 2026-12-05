@@ -18,7 +18,7 @@ enum class Shape(val score: Int, vararg val encryptedAs: String) {
 
     companion object {
         fun byEncrypted(encryptedShape: String): Shape {
-            return Shape.values().find { it.encryptedAs.contains(encryptedShape) } ?: throw RuntimeException("Shape cannot be found!")
+            return entries.find { it.encryptedAs.contains(encryptedShape) } ?: throw RuntimeException("Shape cannot be found!")
         }
     }
 
@@ -34,7 +34,7 @@ enum class Shape(val score: Int, vararg val encryptedAs: String) {
         return when (desiredOutcome) {
             Result.DRAW -> this
             Result.LOSE -> winsAgainst
-            Result.WIN -> Shape.values().find { it.winsAgainst == this } ?: throw RuntimeException("Find against not matching")
+            Result.WIN -> entries.find { it.winsAgainst == this } ?: throw RuntimeException("Find against not matching")
         }
     }
 }

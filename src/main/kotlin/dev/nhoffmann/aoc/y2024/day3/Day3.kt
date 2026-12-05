@@ -15,7 +15,7 @@ fun solveDay3PartTwo(scrambledInstructions: String): Long {
 }
 
 private fun calculate(instructions: Sequence<MatchResult>) = instructions.sumOf {
-    it.destructured.let { (l: String, r: String) ->
+    it.destructured.let { [l: String, r: String] ->
         l.toLong() * r.toLong()
     }
 }

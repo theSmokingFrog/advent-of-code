@@ -13,7 +13,7 @@ class Rules(rules: List<String>) {
         rules.forEach { rawRule ->
             val searchResult = ruleStructure.find(rawRule)
             require(searchResult != null) { "There is no rule structure in $rawRule" }
-            val (x, y) = searchResult.destructured
+            val [x, y] = searchResult.destructured
             hasToOccurBeforeByNumber.put(x.toInt(), y.toInt())
         }
     }

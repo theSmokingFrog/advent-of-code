@@ -6,11 +6,11 @@ fun solveDayTwoPartOne(commands: List<Command>): Int {
     var horizontalPosition = 0
     var depth = 0
 
-    commands.forEach {
-        when (it.direction) {
-            Direction.FORWARD -> horizontalPosition += it.size
-            Direction.UP -> depth -= it.size
-            Direction.DOWN -> depth += it.size
+    commands.forEach { (val direction, val size) ->
+        when (direction) {
+            Direction.FORWARD -> horizontalPosition += size
+            Direction.UP -> depth -= size
+            Direction.DOWN -> depth += size
         }
     }
 
@@ -22,14 +22,14 @@ fun solveDayTwoPartTwo(commands: List<Command>): Int {
     var horizontalPosition = 0
     var depth = 0
 
-    commands.forEach {
-        when (it.direction) {
+    commands.forEach { (val direction, val size) ->
+        when (direction) {
             Direction.FORWARD -> {
-                horizontalPosition += it.size
-                depth += aim * it.size
+                horizontalPosition += size
+                depth += aim * size
             }
-            Direction.UP -> aim -= it.size
-            Direction.DOWN -> aim += it.size
+            Direction.UP -> aim -= size
+            Direction.DOWN -> aim += size
         }
     }
 

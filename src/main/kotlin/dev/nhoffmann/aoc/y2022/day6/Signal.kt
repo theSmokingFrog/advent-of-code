@@ -1,11 +1,7 @@
 package dev.nhoffmann.aoc.y2022.day6
 
 class Signal(raw: String) {
-    val value: String
-
-    init {
-        value = raw.trim()
-    }
+    val value: String = raw.trim()
 
     override fun toString(): String {
         return "Signal(value='$value')"

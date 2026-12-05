@@ -30,7 +30,7 @@ class Terminal(commands: List<Command>) {
     private fun handleListFiles(data: String) {
         data.lines().forEach { line ->
             line.split(" ")
-                .let { (key, name) ->
+                .let { [key, name] ->
                     when (key) {
                         "dir" -> currentFileTree.directories.add(FileTree(name, currentFileTree))
                         else -> currentFileTree.files.add(File(key.toInt(), name))

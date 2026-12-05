@@ -20,7 +20,7 @@ fun solveDay5PartTwo(loadedData: List<String>): Int {
 private fun findCorrectUpdates(update: List<Int>, rules: Rules): Boolean {
     val reversedUpdate = update.reversed()
 
-    for ((index, number) in reversedUpdate.withIndex()) {
+    for ([index, number] in reversedUpdate.withIndex()) {
         val hasToOccurBefore = rules.getHasToOccurBefore(number)
         val allBefore = reversedUpdate.subList(index + 1, reversedUpdate.size)
 
@@ -36,7 +36,7 @@ private fun fixIncorrectUpdate(update: List<Int>, rules: Rules): List<Int> {
 
     val reversedUpdate = update.reversed()
 
-    for ((index, number) in reversedUpdate.withIndex()) {
+    for ([index, number] in reversedUpdate.withIndex()) {
         val hasToOccurBefore = rules.getHasToOccurBefore(number)
         val allBefore = reversedUpdate.subList(index + 1, reversedUpdate.size)
 

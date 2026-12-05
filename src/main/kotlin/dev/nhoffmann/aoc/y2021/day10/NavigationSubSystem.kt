@@ -14,11 +14,7 @@ class NavigationSubSystem(originalLines: List<String>) {
         '}' to 3L,
         '>' to 4L
     )
-    private var lines: List<Line>
-
-    init {
-        lines = originalLines.map { Line(it) }
-    }
+    private var lines: List<Line> = originalLines.map { Line(it) }
 
     fun scoreCorruptLines(): Long {
         return lines.map { it.findCorruptCharacter() }.mapNotNull { corruptedScoring[it] }.sum()
@@ -26,8 +22,7 @@ class NavigationSubSystem(originalLines: List<String>) {
 
     fun scoreIncompleteLines(): Long {
         val sortedScores = lines.asSequence()
-            .map { it.createAutocompleteSequence() }
-            .filterNotNull()
+            .mapNotNull { it.createAutocompleteSequence() }
             .map { createScoreFromSequence(it) }
             .sorted()
             .toList()

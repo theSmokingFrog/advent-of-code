@@ -7,7 +7,7 @@ enum class Result(val score: Int, val encryptedAs: String) {
 
     companion object {
         fun byEncrypted(encryptedResult: String): Result {
-            return Result.values().find { it.encryptedAs == encryptedResult } ?: throw RuntimeException("Result cannot be decoded.")
+            return entries.find { it.encryptedAs == encryptedResult } ?: throw RuntimeException("Result cannot be decoded.")
         }
     }
 }

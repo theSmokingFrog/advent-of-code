@@ -8,8 +8,8 @@ class WordFinder(private val grid: List<String>) {
         val foundEndingLetters = mutableSetOf<Point>()
 
         // determine coordinates of start and end letters
-        for ((rowIndex, row) in grid.withIndex()) {
-            for ((colIndex, col) in row.withIndex()) {
+        for ([rowIndex, row] in grid.withIndex()) {
+            for ([colIndex, col] in row.withIndex()) {
                 if (col == searchTerm.first()) foundStartingLetters += Point(colIndex, rowIndex)
                 if (col == searchTerm.last()) foundEndingLetters += Point(colIndex, rowIndex)
             }

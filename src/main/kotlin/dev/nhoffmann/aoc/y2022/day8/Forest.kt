@@ -1,15 +1,10 @@
 package dev.nhoffmann.aoc.y2022.day8
 
 class Forest(mapOfTrees: List<String>) {
-    private val trees: List<Tree>
-    private val maxHeight: Int
-    private val maxWidth: Int
-
-    init {
-        maxHeight = mapOfTrees.lastIndex
-        maxWidth = mapOfTrees.first().lastIndex
-        trees = mapOfTrees.mapIndexed { y, line -> line.mapIndexed { x, height -> Tree(x, y, height.digitToInt()) } }.flatten()
-    }
+    private val trees: List<Tree> =
+        mapOfTrees.flatMapIndexed { y, line -> line.mapIndexed { x, height -> Tree(x, y, height.digitToInt()) } }
+    private val maxHeight: Int = mapOfTrees.lastIndex
+    private val maxWidth: Int = mapOfTrees.first().lastIndex
 
     private val isTreeInOuterRing: (Tree) -> Boolean = { it.x == 0 || it.x == maxWidth || it.y == 0 || it.y == maxHeight }
     val smallerThanCurrent: (Tree, Tree) -> Boolean = { t1, t2 -> t1.height < t2.height }
@@ -44,7 +39,7 @@ class Forest(mapOfTrees: List<String>) {
     fun findBestScenicScore(): Int {
         // Look at the monster I created... holy smokes, maybe refactor that hellhole some time in the future...
         return trees.maxOf { current ->
-            val (toTop, toBottom) = current.getTreesOnSameXLevel().let { xTrees ->
+            val [toTop, toBottom] = current.getTreesOnSameXLevel().let { xTrees ->
                 xTrees.filter { it.y < current.y }.sortedByDescending { it.y }.takeWhile { it.height < current.height }.let {
                     when {
                         it.isEmpty() -> 0
@@ -60,7 +55,7 @@ class Forest(mapOfTrees: List<String>) {
                 }
             }
 
-            val (toLeft, toRight) = current.getTreesOnSameYLevel().let { yTrees ->
+            val [toLeft, toRight] = current.getTreesOnSameYLevel().let { yTrees ->
                 yTrees.filter { it.x < current.x }.sortedByDescending { it.x }.takeWhile { it.height < current.height }.let {
                     when {
                         it.isEmpty() -> 0
