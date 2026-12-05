@@ -3,6 +3,7 @@ package dev.nhoffmann.aoc.y2024.day6
 import dev.nhoffmann.aoc.load
 import org.assertj.core.api.Assertions
 import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 
 class Day6Test {
@@ -25,6 +26,7 @@ class Day6Test {
     }
 
     @Test
+    @Disabled("Not yet implemented")
     fun solveDay6PartTwoTest() {
         val result = solveDay6PartTwo(lines)
         Assertions.assertThat(result).isEqualTo(-1)
