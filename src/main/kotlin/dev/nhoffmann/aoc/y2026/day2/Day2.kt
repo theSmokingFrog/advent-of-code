@@ -4,21 +4,24 @@ import dev.nhoffmann.aoc.loadAsSingle
 
 private const val BASE_SEQUENCE = "roygbv"
 
+fun solveDay2PartOneIterative(program: String): Int {
+    var curIdx = 0
+    var position = 0
 
-fun solveDay2PartOne(program: String): Int {
-    val charsAsString = program.toCharArray().map { it.toString() }
-    var current = "r"
-    var length = 0
-    for (c in charsAsString) {
-        val curIdx = BASE_SEQUENCE.indexOf(current)
-        val tarIdx = BASE_SEQUENCE.indexOf(c)
-
-        val calculated = tarIdx - curIdx
-        length += if (calculated > 0) { calculated } else { BASE_SEQUENCE.length + calculated }
-        current = c
+    program.forEach { instruction ->
+        val tarIdx = BASE_SEQUENCE.indexOf(instruction)
+        position += (tarIdx - curIdx - 1).mod(BASE_SEQUENCE.length) + 1
+        curIdx = tarIdx
     }
 
-    return length
+    return position
+}
+
+fun solveDay2PartOneZipping(program: String): Int {
+    return "r$program" // for example: "robbvb" -> put the start position in front
+        .map(BASE_SEQUENCE::indexOf)  // [0, 1, 4, 4, 5, 4]
+        .zipWithNext { currentPos, targetPos -> (targetPos - currentPos - 1).mod(BASE_SEQUENCE.length) + 1 } // pairs: (0,1) (1,4) (4,4) (4,5) (5,4)  dist: 1 3 6 1 5
+        .sum()
 }
 
 fun solveDay2PartTwo(program: String): Int {
@@ -27,6 +30,7 @@ fun solveDay2PartTwo(program: String): Int {
 
 fun main() {
     val loadedData = loadAsSingle("/inputs/2026/day-2.txt")
-    println("Solution to Day 2, Part 1 is '${solveDay2PartOne(loadedData)}'")
+    println("Solution to Day 2, Part 1 is '${solveDay2PartOneIterative(loadedData)}'")
+    println("Solution to Day 2, Part 1 is '${solveDay2PartOneZipping(loadedData)}'")
     println("Solution to Day 2, Part 2 is '${solveDay2PartTwo(loadedData)}'")
 }

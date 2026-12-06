@@ -1,8 +1,6 @@
 package dev.nhoffmann.aoc.y2026.day2
 
 import org.assertj.core.api.Assertions
-import org.junit.jupiter.api.Disabled
-import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.MethodSource
@@ -35,8 +33,15 @@ class Day2Test {
 
     @ParameterizedTest
     @MethodSource("partOneTestDataSets")
-    fun solveDay2PartOneTest(input: String, expectedResult: Int) {
-        val result = solveDay2PartOne(input)
+    fun solveDay2PartOneZippingTest(input: String, expectedResult: Int) {
+        val result = solveDay2PartOneZipping(input)
+        Assertions.assertThat(result).isEqualTo(expectedResult)
+    }
+
+    @ParameterizedTest
+    @MethodSource("partOneTestDataSets")
+    fun solveDay2PartOneIterativeTest(input: String, expectedResult: Int) {
+        val result = solveDay2PartOneIterative(input)
         Assertions.assertThat(result).isEqualTo(expectedResult)
     }
 
