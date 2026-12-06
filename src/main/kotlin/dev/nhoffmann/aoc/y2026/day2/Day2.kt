@@ -25,12 +25,18 @@ fun solveDay2PartOneZipping(program: String): Int {
 }
 
 fun solveDay2PartTwo(program: String): Int {
-    TODO()
+    val greedyOrder = BASE_SEQUENCE.first() + BASE_SEQUENCE.drop(1).reversed()
+
+    val rearrangedProgram = program.toList()
+        .sortedBy(greedyOrder::indexOf)
+        .joinToString(separator = "")
+
+    return solveDay2PartOneZipping(rearrangedProgram)
 }
 
 fun main() {
     val loadedData = loadAsSingle("/inputs/2026/day-2.txt")
-    println("Solution to Day 2, Part 1 is '${solveDay2PartOneIterative(loadedData)}'")
-    println("Solution to Day 2, Part 1 is '${solveDay2PartOneZipping(loadedData)}'")
+    println("Solution to Day 2, Part 1 (Iterative) is '${solveDay2PartOneIterative(loadedData)}'")
+    println("Solution to Day 2, Part 1 (Zipping) is '${solveDay2PartOneZipping(loadedData)}'")
     println("Solution to Day 2, Part 2 is '${solveDay2PartTwo(loadedData)}'")
 }
